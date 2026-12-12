@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>AMOLED Desk Clock</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bg-layer"></div>
+  <div id="dim-overlay"></div>
+
+  <main id="clock-container">
+    <div id="time">00:00<span id="seconds">00</span></div>
+    <div id="date">SATURDAY, 12 DEC 2026</div>
+  </main>
+
+  <div id="controls" class="hidden">
+    <button id="fullscreen-btn">Fullscreen</button>
+    <button id="wakelock-btn">Wake Lock: OFF</button>
+    <label for="bg-upload" class="btn-label">Set Background</label>
+    <input type="file" id="bg-upload" accept="image/*" hidden />
+    <button id="reset-bg-btn">Pure Black</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

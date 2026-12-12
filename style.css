@@ -1,0 +1,107 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: #000000; /* Pure AMOLED black */
+  color: #ffffff;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, monospace;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#bg-layer {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+#dim-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+  pointer-events: none;
+}
+
+#clock-container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  transition: transform 0.8s ease; /* Smooth AMOLED pixel shift */
+}
+
+#time {
+  font-size: clamp(4.5rem, 19vw, 13rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+}
+
+#seconds {
+  font-size: 0.35em;
+  font-weight: 400;
+  opacity: 0.65;
+  margin-left: 0.25em;
+  vertical-align: baseline;
+}
+
+#date {
+  margin-top: 0.8rem;
+  font-size: clamp(1rem, 2.8vw, 1.8rem);
+  letter-spacing: 0.2em;
+  opacity: 0.75;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+#controls {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 10px 14px;
+  background: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  transition: opacity 0.25s ease;
+}
+
+#controls.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#controls button,
+.btn-label {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+#controls button:active,
+.btn-label:active {
+  background: rgba(255, 255, 255, 0.28);
+}
