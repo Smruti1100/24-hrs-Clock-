@@ -2,27 +2,61 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#000000" />
-  <title>AMOLED Desk Clock</title>
-  <link rel="manifest" href="manifest.json" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>24H AMOLED Desk Clock</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#000000" />
 </head>
 <body>
-  <div id="bg-layer"></div>
-  <div id="dim-overlay"></div>
-
-  <main id="clock-container">
-    <div id="time">00:00<span id="seconds">00</span></div>
-    <div id="date">SATURDAY, 12 DEC 2026</div>
+  <!-- Main Clock Display -->
+  <main id="clock-screen">
+    <div id="time">00:00:00</div>
+    <div id="date">Loading...</div>
   </main>
 
+  <!-- Bottom Controls Bar (tap screen to show/hide) -->
   <div id="controls" class="hidden">
-    <button id="fullscreen-btn">Fullscreen</button>
-    <button id="wakelock-btn">Wake Lock: OFF</button>
-    <label for="bg-upload" class="btn-label">Set Background</label>
-    <input type="file" id="bg-upload" accept="image/*" hidden />
-    <button id="reset-bg-btn">Pure Black</button>
+    <button id="fullscreen-btn" class="control-btn">Fullscreen</button>
+    <button id="wakelock-btn" class="control-btn">Wake Lock: OFF</button>
+    <label class="control-btn" for="bg-image-input">
+      Set Image
+      <input type="file" id="bg-image-input" accept="image/*" hidden />
+    </label>
+    <label class="control-btn" for="bg-color-input">
+      Color
+      <input type="color" id="bg-color-input" value="#000000" hidden />
+    </label>
+    <button id="reset-bg-btn" class="control-btn">Reset BG</button>
+    <button id="todo-toggle-btn" class="control-btn" title="Tasks & Reminders">
+      <img src="todo-icon.png" alt="Tasks" class="btn-icon" />
+      <span>Tasks</span>
+    </button>
+  </div>
+
+  <!-- Floating Tasks & Reminders Modal -->
+  <div id="todo-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Tasks & Reminders</h2>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="input-row">
+          <input type="text" id="task-input" placeholder="Add a new task..." autocomplete="off" />
+          <input type="time" id="time-input" title="Optional reminder time" />
+          <button id="add-btn">Add</button>
+        </div>
+
+        <ul id="task-list"></ul>
+        <p id="empty-msg">No tasks yet. Add one above!</p>
+      </div>
+
+      <div class="modal-footer">
+        <span id="task-count">0 pending</span>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
